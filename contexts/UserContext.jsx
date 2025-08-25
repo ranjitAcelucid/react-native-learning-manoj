@@ -6,6 +6,7 @@ export const UserContext = createContext()
 
 export function UserProvider({children}){
     const [user, setUser]=useState(null)
+    const [authChecked,setAuthChecked]=useState(false)
 
     async function login(email,password) {
         try{
@@ -31,10 +32,24 @@ export function UserProvider({children}){
         setUser(null)
     }
 
-    useEffect
+    async function getInitialUserValue() {
+        try{
+            const response =await account.get()
+            setUser(response)
+        }catch(error){
+            setUser(null)
+        }finally{
+            setAuthChecked(true)
+        }
+        
+    }
+
+    useEffect(()=>{
+        getInitialUserValue()
+    },[])
 
     return (
-        <UserContext.Provider value={{ user, login, register, logout}}>
+        <UserContext.Provider value={{ user, login, register, logout,authChecked}}>
             {children}
         </UserContext.Provider>
     )

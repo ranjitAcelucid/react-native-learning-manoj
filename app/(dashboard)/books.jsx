@@ -1,10 +1,17 @@
-import { StyleSheet, } from 'react-native'
-import React from 'react'
+import { StyleSheet,FlatList, Pressable } from 'react-native'
+import { useBooks } from '../../hooks/useBooks'
+import { colors } from '../../constants/colors'
+import { useRouter } from 'expo-router'
+
 import Spacer from '../../components/Spacer'
 import ThemedText from '../../components/ThemedText'
 import ThemedView from '../../components/ThemedView'
+import ThemedCard from '../../components/ThemedCard'
+
 
 const books = () => {
+  const {books} = useBooks()
+  const router =useRouter()
   return (
     <ThemedView style={styles.container} safe={true}>
 
@@ -12,6 +19,26 @@ const books = () => {
       <ThemedText title={true} style={styles.heading}>
         Your Reading List
         </ThemedText>
+        <Spacer/>
+        <FlatList
+          data={books}
+          keyExtractor={(item)=>item.$id}
+          contentContainerStyle={styles.list}
+          renderItem={({item})=>(
+            <Pressable onPress={() => router.push(`/books/${item.$id}`)}>
+              <ThemedCard style={styles.card}>
+                <ThemedText style={styles.title}>
+                  {item.title}
+                </ThemedText>
+                <ThemedText>
+                  Written by {item.author}
+                </ThemedText>
+
+              </ThemedCard>
+            </Pressable>
+          )}
+        />
+
     </ThemedView>
   )
 }
@@ -21,12 +48,30 @@ export default books
 const styles = StyleSheet.create({
     container:{
         flex:1,
-        justifyContent:"center",
-        alignItems:"center",  
+        // justifyContent:"center",
+        alignItems:"stretch",  
     },
     heading:{
         fontWeight:"bold",
         fontSize:18,
         textAlign:"center",
+    },
+    list:{
+      marginTop:40,
+      marginLeft:0
+    },
+    card:{
+      width:'90%',
+      marginHorizontal:"5%",
+      marginVertical:10,
+      padding:10,
+      paddingLeft:14,
+      borderLeftColor:colors.primary,
+      borderLeftWidth:4
+    },
+    title:{
+      fontSize:20,
+      fontWeight:"bold",
+      marginBottom:10,
     }
 })

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableWithoutFeedback, Keyboard } from 'react-native'
+import { StyleSheet, Text, TouchableWithoutFeedback, Keyboard} from 'react-native'
 import React, { useState } from 'react'
 import { Link } from 'expo-router'
 import ThemedView from '../../components/ThemedView'
@@ -40,7 +40,7 @@ const Login = () => {
           }}
           placeholder="Email"
           keyboardType="email-address"
-          autoCapitalize="none" // ✅ better for email input
+          autoCapitalize="none" 
           onChangeText={setEmail}
           value={email}
         />
@@ -67,7 +67,7 @@ const Login = () => {
           <ThemedText style={{ textAlign: 'center' }}>
             Register instead
           </ThemedText>
-        </Link>
+        </Link> 
       </ThemedView>
     </TouchableWithoutFeedback>
   )

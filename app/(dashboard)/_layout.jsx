@@ -4,12 +4,14 @@ import React from 'react'
 import { useColorScheme } from 'react-native'
 import { colors } from '../../constants/colors'
 import { Ionicons } from '@expo/vector-icons'
+import UserOnly from '../../components/auth/UserOnly'
 
 const DashboardLayout = () => {
     const colorScheme=useColorScheme()
     const theme=colors[colorScheme] ?? colors.light
   return (
-  
+
+    <UserOnly>
      <Tabs 
         screenOptions={{headerShown:false , 
             tabBarStyle:{
@@ -51,8 +53,13 @@ const DashboardLayout = () => {
                 />
             )}}
         />
+        <Tabs.Screen 
+            name="books/[id]"
+            options={{href:null}}
+        />
         
-     </Tabs>   
+     </Tabs>  
+     </UserOnly> 
    
   )
 }
